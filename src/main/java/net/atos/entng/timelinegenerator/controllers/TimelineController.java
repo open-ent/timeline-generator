@@ -110,6 +110,9 @@ public class TimelineController extends MongoDbControllerHelper {
 
 	/** Clé de préférence usager (« Paramètres du compte → Interfaces en cours de renouvellement ») portant le choix d'IHM. */
 	private static final String UI_PREFERENCE = "timelinegeneratorUi";
+	/** Paramètre écrit « $userId » : ArcadeDB refuse l'ancienne forme « {userId} ». */
+	static final String PREFERENCE_QUERY =
+			"MATCH (:User {id:$userId})-[:PREFERS]->(uac:UserAppConf) RETURN uac." + UI_PREFERENCE + " AS preference";
 
 	/**
 	 * IHM à servir, par ordre de priorité : la dérogation d'URL {@code ?ui=react|angular} (non mémorisée), la préférence
@@ -127,9 +130,8 @@ public class TimelineController extends MongoDbControllerHelper {
 				handler.handle(platformUi);
 				return;
 			}
-			final String query = "MATCH (:User {id:{userId}})-[:PREFERS]->(uac:UserAppConf) RETURN uac." + UI_PREFERENCE + " AS preference";
 			try {
-				org.entcore.common.neo4j.Neo4j.getInstance().execute(query, new JsonObject().put("userId", user.getUserId()),
+				org.entcore.common.neo4j.Neo4j.getInstance().execute(PREFERENCE_QUERY, new JsonObject().put("userId", user.getUserId()),
 						message -> handler.handle(readUi(message.body(), platformUi)));
 			} catch (Exception e) {
 				// Graphe non initialisé pour ce module (`neo4j: false`) : la plateforme tranche, jamais d'erreur 500.
