@@ -44,6 +44,7 @@ public class FoldersController extends MongoDbControllerHelper {
 	@Put("folder/:id")
 	@ApiDoc("Update folder by id.")
 	@ResourceFilter(FolderOwner.class)
+	@SecuredAction(value = "", type = ActionType.RESOURCE)
 	public void update(HttpServerRequest request) {
 		super.update(request);
 	}
@@ -52,6 +53,7 @@ public class FoldersController extends MongoDbControllerHelper {
 	@Delete("folder/:id")
 	@ApiDoc("Delete folder by id.")
 	@ResourceFilter(FolderOwner.class)
+	@SecuredAction(value = "", type = ActionType.RESOURCE)
 	public void delete(HttpServerRequest request) {
 		super.delete(request);
 	}

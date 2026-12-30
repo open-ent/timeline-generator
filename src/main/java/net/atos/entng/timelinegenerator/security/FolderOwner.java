@@ -20,7 +20,7 @@ public class FolderOwner implements ResourcesProvider {
 		String id = request.params().get(conf.getResourceIdLabel());
 		if (id != null && !id.trim().isEmpty()) {
 			Bson query = Filters.and(Filters.eq("_id", id), Filters.eq("owner.userId", user.getUserId()));
-			MongoAppFilter.executeCountQuery(request, "blogsFolders", MongoQueryBuilder.build(query), 1, handler);
+			MongoAppFilter.executeCountQuery(request, "timelinegeneratorFolders", MongoQueryBuilder.build(query), 1, handler);
 		} else {
 			handler.handle(false);
 		}
